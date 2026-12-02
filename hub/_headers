@@ -1,0 +1,7 @@
+# noindex only on *.pages.dev (production alias and preview/branch aliases).
+# The custom domains (neural-seeds.com / yuimaru-ship.box-pals.com) do not match these patterns.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
