@@ -9,7 +9,7 @@ Static landing pages (no build step). Each folder is one Cloudflare Pages projec
 
 - Analytics:
   - hub (neural-seeds.com): GA4 `G-YZ6RV41LHW` and Clarity `zmq8ew2nel`, as the standard tags in `<head>` of `index.html` and `404.html`. They also load on *.pages.dev previews, so filter by hostname in GA4.
-  - ship: still `window.NS_ANALYTICS` placeholders (loads only on the production host once IDs are set). Its IDs are different from the hub's.
+  - ship (yuimaru-ship.box-pals.com): GA4 `G-0G573LBE2R` and Clarity `zmq8qsllsw`, the same way (standard tags in `<head>` of `index.html` and `404.html`; also load on *.pages.dev previews).
 - Light only (no dark mode), like the Landy LP. `<meta name="color-scheme" content="light">`.
 - Design: tokens and components mirror the Landy LP (`https://webdesign.neural-seeds.com/style.css`): section tag + bold heading, white cards with shadow, FAQ cards, dark final CTA band, dark footer. Button and number gradients use darker stops for contrast.
 - Images: `<folder>/images/*-1200.jpg` and `*-800.jpg` (srcset). Hero image `loading="eager"`, the rest `lazy`, with width/height set.
