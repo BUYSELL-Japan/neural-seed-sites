@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>Yuimaru Ship｜沖縄のお店から海外へ。外国人のお客さんの荷物をEMSで発送</title>
 <meta name="description" content="Yuimaru Shipは、沖縄の店舗向けの海外発送サービスです。QRコードを置くと、外国人のお客さんがスマホで発送を依頼します。台湾・韓国・香港へEMSで発送。お客さん画面は英語・繁體中文・한국어。現在お店の負担0円です。">
 <link rel="canonical" href="https://yuimaru-ship.box-pals.com/">
@@ -85,7 +86,7 @@ window.NS_ANALYTICS = { host: 'yuimaru-ship.box-pals.com', ga4: 'G-XXXXXXXXXX', 
 <style>
 /* Design tokens mirrored from the Landy LP (https://webdesign.neural-seeds.com/style.css).
    Differences on purpose: button / number gradients use darker stops so white text and large numbers
-   keep WCAG contrast (decided 2026-12-02), and a dark-mode token set is added. */
+   keep WCAG contrast (decided 2026-12-02). Light only, like Landy: no dark-mode variant. */
 :root {
   --color-white: #ffffff;
   --color-bg: #f8fafc;
@@ -117,42 +118,12 @@ window.NS_ANALYTICS = { host: 'yuimaru-ship.box-pals.com', ga4: 'G-XXXXXXXXXX', 
   --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px; --radius-xl: 28px; --radius-full: 9999px;
   --header-h: 72px;
   --header-bg: #ffffff;
+  color-scheme: light;
   /* badges: text colors chosen for 4.5:1 on their soft backgrounds */
   --badge-green-bg: #d1fae5; --badge-green: #047857;
   --badge-orange-bg: #ffedd5; --badge-orange: #c2410c;
   --badge-gray-bg: #f1f5f9; --badge-gray: #475569;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-white: #0b1620; --color-bg: #0f1f2d; --color-bg-alt: #12263a; --color-card: #12263a;
-    --color-text: #e8f1f6; --color-text-secondary: #b6c6d2; --color-text-muted: #9fb2c1;
-    --color-border: #1f3a4d; --color-border-light: #1a3245;
-    --color-primary: #5cc0f2; --color-primary-dark: #7dd3fc; --color-primary-bg: #10304a; --color-red-text: #f87171;
-    --gradient-number: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%);
-    --gradient-hero: radial-gradient(1200px 520px at 85% 10%, #10304a 0%, rgba(16,48,74,0) 70%), linear-gradient(180deg, #0f1f2d 0%, #0b1620 100%);
-    --shadow-lg: 0 10px 25px rgba(0,0,0,0.35); --shadow-xl: 0 20px 40px rgba(0,0,0,0.45);
-    --header-bg: #0b1620;
-    --badge-green-bg: #0b3b2e; --badge-green: #6ee7b7;
-    --badge-orange-bg: #43230b; --badge-orange: #fdba74;
-    --badge-gray-bg: #1a3245; --badge-gray: #cbd5e1;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --color-white: #0b1620; --color-bg: #0f1f2d; --color-bg-alt: #12263a; --color-card: #12263a;
-  --color-text: #e8f1f6; --color-text-secondary: #b6c6d2; --color-text-muted: #9fb2c1;
-  --color-border: #1f3a4d; --color-border-light: #1a3245;
-  --color-primary: #5cc0f2; --color-primary-dark: #7dd3fc; --color-primary-bg: #10304a; --color-red-text: #f87171;
-  --gradient-number: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%);
-  --gradient-hero: radial-gradient(1200px 520px at 85% 10%, #10304a 0%, rgba(16,48,74,0) 70%), linear-gradient(180deg, #0f1f2d 0%, #0b1620 100%);
-  --shadow-lg: 0 10px 25px rgba(0,0,0,0.35); --shadow-xl: 0 20px 40px rgba(0,0,0,0.45);
-  --header-bg: #0b1620;
-  --badge-green-bg: #0b3b2e; --badge-green: #6ee7b7;
-  --badge-orange-bg: #43230b; --badge-orange: #fdba74;
-  --badge-gray-bg: #1a3245; --badge-gray: #cbd5e1;
-  color-scheme: dark;
-}
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.7; color: var(--color-text); background: var(--color-white); overflow-x: hidden; }
@@ -266,6 +237,7 @@ section { padding: 96px 0; position: relative; }
 .legal a { color: #cbd5e1; text-decoration: underline; text-underline-offset: 3px; }
 .legal a:hover { color: #fff; }
 #footer a:focus-visible { outline-color: #bae6fd; }
+.photo-note { font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px; }
 
 @media (max-width: 1024px) {
   .nav-desktop, .header-cta { display: none; }
@@ -626,6 +598,7 @@ section { padding: 96px 0; position: relative; }
       <a href="https://neural-seeds.com/" data-track="out_hub">運営：Neural Seed</a>
       <a href="https://webdesign.neural-seeds.com/#privacy" target="_blank" rel="noopener" data-track="legal_privacy">プライバシーポリシー</a>
     </div>
+    <p class="photo-note">※写真はイメージです</p>
     <div>&copy; 2026 Neural Seed. All rights reserved.</div>
   </div>
 </footer>
