@@ -189,7 +189,8 @@ section { padding: 96px 0; position: relative; }
 .hero { background: var(--gradient-hero); padding: 64px 0 96px; }
 .hero-container { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
 .hero-badge { display: inline-flex; padding: 6px 18px; background: var(--color-primary-bg); color: var(--color-primary-dark); font-size: 0.9375rem; font-weight: 700; border-radius: var(--radius-full); margin-bottom: 24px; letter-spacing: 0.03em; }
-.hero h1 { font-size: 3.5rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.04em; margin-bottom: 24px; }
+.hero h1 { font-size: 2.75rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.04em; margin-bottom: 24px; }
+.hero h1 .ph { display: inline-block; }
 .hero-subtitle { font-size: 1.1875rem; color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 36px; max-width: 540px; font-weight: 500; }
 .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
 .hero-note { font-size: 0.875rem; color: var(--color-text-secondary); margin-top: 24px; max-width: 520px; line-height: 1.75; }
@@ -256,7 +257,7 @@ section { padding: 96px 0; position: relative; }
   .nav-desktop, .header-cta { display: none; }
   .mobile-menu-toggle { display: flex; }
   .hero-container { grid-template-columns: 1fr; gap: 40px; }
-  .hero h1 { font-size: 2.5rem; }
+  .hero h1 { font-size: 2.375rem; }
   .steps { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
@@ -266,7 +267,7 @@ section { padding: 96px 0; position: relative; }
   .section-header h2 { font-size: 1.75rem; }
   .section-description { font-size: 1.0625rem; }
   .hero { padding: 40px 0 64px; }
-  .hero h1 { font-size: clamp(1.875rem, 8.4vw, 2.5rem); }
+  .hero h1 { font-size: clamp(1.75rem, 7.6vw, 2.25rem); }
   .hero-subtitle { font-size: 1.0625rem; margin-bottom: 28px; }
   .card { padding: 24px 20px; }
   .faq summary { padding: 18px 20px; font-size: 1rem; }
@@ -324,14 +325,14 @@ section { padding: 96px 0; position: relative; }
 <section class="hero">
   <div class="container hero-container">
     <div>
-      <p class="hero-badge">沖縄のお店と、海外のお客さんをつなぐ</p>
-      <h1>お店の魅力を、<br>海外のお客さんの<br>言葉で届ける。</h1>
-      <p class="hero-subtitle">見つけてもらう。伝える。<br>送る。支払ってもらう。</p>
+      <p class="hero-badge">沖縄のお店のためのインバウンド支援</p>
+      <h1><span class="ph">外国人のお客さんに</span><br><span class="ph">見つけてもらう</span><span class="ph">ところから、</span><br><span class="ph">品物を送る</span><span class="ph">ところまで。</span></h1>
+      <p class="hero-subtitle">Neural Seedは、沖縄のお店向けのサービスを4つ用意しています。地図で見つけてもらう「MOP」、多言語ホームページの「Landy」、お店から海外へ送る「Yuimaru Ship」、そしてYuimaru Shipの中で使うカード決済「TradeLink」（準備中）。必要なサービスから使えます。</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="#contact" data-track="trial_hero">Yuimaru Shipを無料で試す</a>
-        <a class="btn btn-ghost btn-lg" href="#services">サービスを見る ↓</a>
+        <a class="btn btn-primary btn-lg" href="#trial" data-track="trial_hero">無料で試す（Yuimaru Ship）</a>
+        <a class="btn btn-ghost btn-lg" href="#services">サービスを見る</a>
       </div>
-      <p class="hero-note">Yuimaru Shipは、現在お店の負担0円です。条件を変更する場合は、事前にご連絡します。</p>
+      <p class="hero-note">Yuimaru Shipは現在お店の負担0円、MOPは旅行者が無料で使えます。条件を変更する場合は、事前にご連絡します。Landyは初期費用49,800円＋月額1,980円です。</p>
     </div>
     <div class="hero-visual">
       <img src="/images/hub-hero-1200.jpg" srcset="/images/hub-hero-800.jpg 800w, /images/hub-hero-1200.jpg 1200w" sizes="(max-width: 1024px) calc(100vw - 32px), 520px" width="1200" height="800" alt="沖縄の商店街を歩く外国人旅行者" loading="eager" fetchpriority="high" decoding="async">
