@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Neural Seed｜沖縄のお店と海外のお客さんをつなぐサービス</title>
+<meta name="description" content="Neural Seedは、沖縄のお店と海外のお客さんをつなぐサービスを開発・運営しています。旅行者向けの多言語マップMOP、飲食店の多言語ホームページLandy、お店からの海外発送Yuimaru Ship。Yuimaru Shipは現在お店の負担0円です。">
+<link rel="canonical" href="https://neural-seeds.com/">
+<link rel="alternate" hreflang="ja" href="https://neural-seeds.com/">
+<link rel="alternate" hreflang="x-default" href="https://neural-seeds.com/">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neural-seeds.com/">
+<meta property="og:title" content="Neural Seed｜沖縄のお店と海外のお客さんをつなぐサービス">
+<meta property="og:description" content="旅行者向けの多言語マップMOP、飲食店の多言語ホームページLandy、お店からの海外発送Yuimaru Ship。Yuimaru Shipは現在お店の負担0円です。">
+<meta property="og:site_name" content="Neural Seed">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Neural Seed｜沖縄のお店と海外のお客さんをつなぐサービス">
+<meta name="twitter:description" content="旅行者向けの多言語マップMOP、飲食店の多言語ホームページLandy、お店からの海外発送Yuimaru Ship。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:,">
+<!-- fonts load without blocking the first paint (system font first, then swap) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@500;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@500;700;800;900&display=swap"></noscript>
+
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://neural-seeds.com/#organization",
+    "name": "Neural Seed",
+    "url": "https://neural-seeds.com/",
+    "email": "hello@neural-seeds.com",
+    "description": "沖縄のお店と海外のお客さんをつなぐサービスを、AIを活用して開発・運営しています。"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Neural Seed",
+    "url": "https://neural-seeds.com/",
+    "inLanguage": "ja",
+    "publisher": { "@id": "https://neural-seeds.com/#organization" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Neural Seedのサービス",
+    "itemListElement": [
+      {
+        "@type": "ListItem", "position": 1,
+        "item": {
+          "@type": "Service", "name": "MOP", "url": "https://mop-insite.com/",
+          "description": "旅行者が地図で探せる、無料の沖縄マップ。画面は英語・繁體中文・한국어の3言語。",
+          "provider": { "@id": "https://neural-seeds.com/#organization" }, "areaServed": "沖縄県"
+        }
+      },
+      {
+        "@type": "ListItem", "position": 2,
+        "item": {
+          "@type": "Service", "name": "Landy", "url": "https://webdesign.neural-seeds.com/",
+          "description": "飲食店の多言語ホームページ（日本語・英語・繁體中文・한국어）を、入力だけで作れるサービス。",
+          "provider": { "@id": "https://neural-seeds.com/#organization" },
+          "offers": { "@type": "Offer", "description": "初期費用 49,800円 ＋ 月額 1,980円", "price": "49800", "priceCurrency": "JPY" }
+        }
+      },
+      {
+        "@type": "ListItem", "position": 3,
+        "item": {
+          "@type": "Service", "name": "Yuimaru Ship", "url": "https://yuimaru-ship.box-pals.com/",
+          "description": "お店に置いたQRコードから旅行者が発送を依頼し、国際スピード郵便（EMS）で台湾・韓国・香港に送れるサービス。現在お店の負担0円。",
+          "provider": { "@id": "https://neural-seeds.com/#organization" }, "areaServed": "沖縄県"
+        }
+      },
+      {
+        "@type": "ListItem", "position": 4,
+        "item": {
+          "@type": "Service", "name": "TradeLink",
+          "description": "Yuimaru Shipの中で動くカード決済の仕組み（準備中）。",
+          "provider": { "@id": "https://neural-seeds.com/#organization" }
+        }
+      }
+    ]
+  }
+]
+</script>
+
+<!-- Analytics: replace the two placeholders with the IDs for this site (separate from Landy).
+     Loaded only on the production host, never on *.pages.dev previews or localhost. -->
+<script>
+window.NS_ANALYTICS = { host: 'neural-seeds.com', ga4: 'G-XXXXXXXXXX', clarity: 'CLARITY_PROJECT_ID' };
+</script>
+
+<style>
+/* Soft Okinawa sea: deep blue to emerald gradient, wave dividers, open type-led layout (few boxes, no emoji). */
+:root {
+  --bg: #FFFFFF;
+  --bg2: #F0F9FF;
+  --ink: #0F172A;
+  --ink2: #475569;
+  --ink3: #64748B;
+  --line: #E2E8F0;
+  --deep: #0A3550;
+  --teal: #0284C7;
+  --emerald: #0EA5E9;
+  --foam: #E0F2FE;
+  --coral: #E11D48;
+  /* button gradient: both ends keep white text at 4.5:1 or more (#0272B6 = 5.14, #027AC0 = 4.62) */
+  --cta: linear-gradient(135deg, #0272B6 0%, #027AC0 100%);
+  --hero: linear-gradient(180deg, #D7EEFB 0%, #EAF6FD 60%, #FFFFFF 100%);
+  /* replace with the sea photo later, e.g. url('/images/sea.webp') center / cover, layered over --hero */
+  --hero-image: none;
+  --hero-ink: #0F172A;
+  --hero-ink2: #334155;
+  --deep: #0369A1;
+  --live: #1F8A5B;
+  --trial: #A86F00;
+  --soon: #6A7A80;
+  --f-head: Inter, 'Noto Sans JP', sans-serif;
+  --f-body: 'Noto Sans JP', sans-serif;
+  --f-num: Inter, 'Noto Sans JP', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1620; --bg2: #0F1F2D; --ink: #E8F1F6; --ink2: #B6C6D2; --ink3: #8DA2B2; --hero: linear-gradient(180deg, #0F2A3F 0%, #0D2233 60%, #0B1620 100%); --hero-ink: #F1F7FB; --hero-ink2: #C5D5E0; --cta: linear-gradient(135deg, #0272B6 0%, #027AC0 100%);
+    --line: #1F3A4D; --foam: #10304A; --teal: #5CC0F2; --emerald: #38BDF8;
+    --coral: #E8553A; --live: #5CC68C; --trial: #F0C060; --soon: #9DB0B6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1620; --bg2: #0F1F2D; --ink: #E8F1F6; --ink2: #B6C6D2; --ink3: #8DA2B2; --hero: linear-gradient(180deg, #0F2A3F 0%, #0D2233 60%, #0B1620 100%); --hero-ink: #F1F7FB; --hero-ink2: #C5D5E0; --cta: linear-gradient(135deg, #0272B6 0%, #027AC0 100%);
+  --line: #1F3A4D; --foam: #10304A; --teal: #5CC0F2; --emerald: #38BDF8;
+  --coral: #E8553A; --live: #5CC68C; --trial: #F0C060; --soon: #9DB0B6;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+.contact a:focus-visible, .contact button:focus-visible { outline-color: #fff; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  background: var(--hero-image), var(--hero);
+  color: var(--hero-ink);
+  padding-block: 22px 120px;
+  overflow: hidden;
+}
+.hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 90px; display: block; }
+.hero-wave path:first-child { fill: rgba(14,165,233,0.16); }
+.hero-wave path:last-child { fill: var(--bg); }
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 56px; }
+.brand { font-family: var(--f-head); font-weight: 900; font-size: 20px; color: var(--hero-ink); }
+.brand span { font-weight: 500; opacity: 0.75; margin-left: 4px; }
+.top-link {
+  color: var(--teal); font-size: 14px; font-weight: 700; text-decoration: none; background: rgba(255,255,255,0.7);
+  border: 1.5px solid rgba(2,132,199,0.35); border-radius: 999px; padding: 8px 18px; min-height: 40px;
+  display: inline-flex; align-items: center;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top-link { background: rgba(11,22,32,0.55); border-color: rgba(92,192,242,0.45); } }
+:root[data-theme="dark"] .top-link { background: rgba(11,22,32,0.55); border-color: rgba(92,192,242,0.45); }
+.kicker-w { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--teal); margin: 0 0 16px; }
+.hero h1 {
+  font-family: var(--f-head);
+  font-weight: 900;
+  font-size: clamp(31px, 8.4vw, 50px);
+  line-height: 1.32;
+  margin: 0 0 22px;
+  letter-spacing: 0.01em;
+}
+.hero-sub { font-size: 18px; margin: 0 0 32px; color: var(--hero-ink2); line-height: 1.75; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.btn {
+  background: var(--cta); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px;
+  border-radius: 999px; padding: 15px 30px; min-height: 52px; display: inline-flex; align-items: center;
+  box-shadow: 0 8px 20px rgba(2,132,199,0.28); border: 0; cursor: pointer; font-family: var(--f-body);
+}
+.textlink { color: var(--teal); font-weight: 700; font-size: 15px; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+.hero-note { font-size: 13.5px; color: var(--ink3); margin: 26px 0 0; max-width: 460px; line-height: 1.75; }
+
+/* ---------- sections ---------- */
+.s { padding-block: 72px; }
+.alt { background: var(--bg2); }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--teal); margin: 0 0 12px; }
+h2 {
+  font-family: var(--f-head); font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.4;
+  margin: 0 0 16px; text-wrap: balance;
+}
+.lead { color: var(--ink2); font-size: 16px; margin: 0 0 40px; max-width: 540px; text-wrap: pretty; }
+.wave { display: block; background: var(--from); }
+.wave svg { display: block; width: 100%; height: 48px; fill: var(--to); }
+.w1 { --from: var(--bg); --to: var(--bg2); }
+.w2 { --from: var(--bg2); --to: var(--bg); }
+.w3 { --from: var(--bg); --to: var(--bg2); }
+.w4 { --from: var(--bg2); --to: #025A8E; }
+
+/* two columns of plain text, topped by a sea-colored line */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 36px; }
+@media (max-width: 560px) { .duo { grid-template-columns: 1fr; } }
+.duo > div { border-top: 4px solid; border-image: linear-gradient(90deg, var(--teal), var(--emerald)) 1; padding-top: 16px; min-width: 0; }
+.duo h3 { font-family: var(--f-head); font-weight: 700; font-size: 18px; margin: 0 0 8px; }
+.duo p { margin: 0; font-size: 15.5px; color: var(--ink2); line-height: 1.85; text-wrap: pretty; }
+
+/* services: one open list, numbered, no boxes */
+.svc { list-style: none; margin: 0; padding: 0; }
+.svc > li { display: grid; grid-template-columns: 58px minmax(0, 1fr); column-gap: 12px; padding: 34px 0; border-top: 1px solid var(--line); }
+.svc > li:first-child { border-top: 0; padding-top: 6px; }
+.num {
+  font-family: var(--f-num); font-weight: 700; font-size: 36px; line-height: 1; color: var(--teal);
+  background: linear-gradient(135deg, var(--teal), var(--emerald)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.svc-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 2px; }
+.svc h3 { font-family: var(--f-head); font-weight: 900; font-size: 26px; line-height: 1.3; margin: 0; }
+.st { font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.st.live { color: var(--live); } .st.trial { color: var(--trial); } .st.soon { color: var(--soon); }
+.role { font-size: 13px; letter-spacing: 0.08em; color: var(--ink3); margin: 0 0 12px; }
+.tag { font-family: var(--f-head); font-weight: 700; font-size: 17px; line-height: 1.6; margin: 0 0 8px; }
+.svc p.desc { margin: 0 0 12px; font-size: 15px; color: var(--ink2); line-height: 1.85; text-wrap: pretty; }
+.pts { list-style: none; margin: 0 0 14px; padding: 0; }
+.pts li { font-size: 14.5px; color: var(--ink2); padding: 6px 0 6px 16px; position: relative; line-height: 1.65; }
+.pts li::before { content: ""; position: absolute; left: 0; top: 0.95em; width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
+.pts li strong { color: var(--ink); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.go { font-size: 14.5px; font-weight: 700; color: var(--teal); text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 1px; display: inline-block; margin-top: 8px; }
+
+/* trial: the single highlighted panel on the page */
+.panel { background: var(--foam); border-radius: 28px; padding: 32px 24px 26px; }
+.panel h3 { font-family: var(--f-head); font-weight: 900; font-size: 22px; margin: 0 0 18px; color: var(--teal); line-height: 1.4; }
+.terms { margin: 0; }
+.terms > div { padding: 14px 0; border-top: 1px solid rgba(15,124,134,0.22); }
+.terms dt { font-weight: 700; font-size: 16px; margin: 0 0 2px; }
+.terms dd { margin: 0; font-size: 14.5px; color: var(--ink2); line-height: 1.8; }
+.fine { font-size: 13.5px; color: var(--ink3); margin: 14px 0 0; line-height: 1.8; }
+
+.steps { list-style: none; margin: 44px 0 0; padding: 0; counter-reset: st; }
+.steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 14px 0; border-top: 1px solid var(--line); }
+.steps li::before { counter-increment: st; content: counter(st); font-family: var(--f-num); font-weight: 700; font-size: 26px; color: var(--teal); line-height: 1.2; }
+.steps b { display: block; font-size: 16px; margin-bottom: 2px; }
+.steps span { font-size: 14.5px; color: var(--ink2); }
+
+/* faq */
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary {
+  cursor: pointer; list-style: none; padding: 18px 0; font-weight: 700; font-size: 16px; line-height: 1.6; min-height: 56px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--f-num); font-size: 24px; color: var(--teal); line-height: 1; flex-shrink: 0; }
+.faq details[open] summary::after { content: "−"; }
+.faq .ans { padding: 0 0 20px; font-size: 15px; color: var(--ink2); line-height: 1.85; }
+
+/* contact: band colors keep small text at 4.5:1 or more (lightest end #036CAD: white 5.60, 92% white 4.99, #E0F2FE 4.88, copy button 4.63) */
+.contact { background: linear-gradient(160deg, #025A8E 0%, #0369A1 55%, #036CAD 100%); color: #fff; padding-block: 64px 72px; }
+.contact h2 { color: #fff; }
+.contact .lead { color: rgba(255,255,255,0.92); }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 8px; }
+.mail-addr { font-family: var(--f-num); font-weight: 700; font-size: clamp(19px, 5.4vw, 26px); letter-spacing: 0.01em; word-break: break-all; user-select: all; color: #fff; text-decoration: none; }
+.copy {
+  background: rgba(255,255,255,0.10); color: #fff; border: 1.5px solid rgba(255,255,255,0.5); border-radius: 999px;
+  padding: 8px 20px; font-size: 14px; font-weight: 700; font-family: var(--f-body); cursor: pointer; min-height: 42px;
+}
+.hint { font-size: 13.5px; color: rgba(255,255,255,0.92); margin: 18px 0 0; max-width: 460px; line-height: 1.8; }
+
+footer { background: #0F172A; color: rgba(255,255,255,0.62); padding-block: 30px; font-size: 13px; line-height: 1.9; }
+footer .brand { color: #fff; font-size: 17px; margin-bottom: 6px; }
+.legal { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 6px; }
+.legal a { color: rgba(255,255,255,0.82); text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">Neural<span>Seed</span></div>
+      <a class="top-link" href="#contact" data-track="contact_top">お問い合わせ</a>
+    </div>
+    <p class="kicker-w">沖縄のお店と、海外のお客さんをつなぐ</p>
+    <h1>お店の魅力を、<br>海外のお客さんの<br>言葉で届ける。</h1>
+    <p class="hero-sub">見つけてもらう。伝える。<br>送る。支払ってもらう。</p>
+    <div class="hero-actions">
+      <a class="btn" href="#contact" data-track="trial_hero">Yuimaru Shipを無料で試す</a>
+      <a class="textlink" href="#services">サービスを見る ↓</a>
+    </div>
+    <p class="hero-note">Yuimaru Shipは、現在お店の負担0円です。条件を変更する場合は、事前にご連絡します。</p>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,38 C220,86 460,2 720,40 C980,78 1210,8 1440,44 L1440,90 L0,90 Z"/>
+    <path d="M0,58 C240,92 500,24 760,56 C1020,88 1220,36 1440,62 L1440,90 L0,90 Z"/>
+  </svg>
+</header>
+
+<main>
+<section class="s">
+  <div class="wrap">
+    <p class="kicker">なぜ、作っているのか</p>
+    <h2>旅行者は探したい。<br>でも、情報が届かない。</h2>
+    <p class="lead">沖縄には、たくさんの外国人旅行者が訪れます。一方で、地元のお店の情報は、外国語では見つけにくいことが少なくありません。</p>
+    <div class="duo">
+      <div>
+        <h3>旅行者</h3>
+        <p>おいしい店を探したいのに、日本語の情報しかない。気に入った品を買っても、荷物が重くて持ち帰れない。</p>
+      </div>
+      <div>
+        <h3>お店</h3>
+        <p>外国語のホームページを作る手間がない。「送ってほしい」と言われても、手続きが難しくて断るしかない。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave w1" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C180,62 380,0 600,30 S980,60 1180,26 S1380,12 1440,28 L1440,60 L0,60 Z"/></svg></div>
+
+<section class="s alt" id="services" style="padding-top:40px">
+  <div class="wrap">
+    <p class="kicker">4つのサービス</p>
+    <h2>お店の入り口から、<br>お客さんの手元まで</h2>
+    <p class="lead">お店の情報は、共通の台帳で管理します。1回の登録で、ほかのサービスにもつなげられる設計です。使いたいものから、お試しください。</p>
+
+    <ol class="svc">
+      <li>
+        <div class="num" aria-hidden="true">01</div>
+        <div>
+          <div class="svc-top"><h3>MOP</h3><span class="st live">公開中</span></div>
+          <p class="role">見つけてもらう</p>
+          <p class="tag">旅行者が地図で探せる、無料の沖縄マップ</p>
+          <p class="desc">スマホのブラウザですぐ使える地図アプリです。インストールも会員登録もいりません。</p>
+          <ul class="pts">
+            <li>画面は英語・繁體中文・한국어の3言語</li>
+            <li>飲食店 約6,000件、観光スポット264件を掲載</li>
+            <li>旅行者の利用は無料</li>
+          </ul>
+          <div class="links"><a class="go" href="https://mop-insite.com/" target="_blank" rel="noopener" data-track="out_mop">MOPを開く ↗</a></div>
+        </div>
+      </li>
+      <li>
+        <div class="num" aria-hidden="true">02</div>
+        <div>
+          <div class="svc-top"><h3>Landy</h3><span class="st live">提供中</span></div>
+          <p class="role">伝える</p>
+          <p class="tag">飲食店の多言語ホームページを、入力だけで</p>
+          <p class="desc">お店の人が内容を入れると、日本語・英語・繁體中文・한국어のページができます。外国語の文章はAIが自動で翻訳します。</p>
+          <ul class="pts">
+            <li>デザインは14種類から選べます</li>
+            <li>文章・写真・デザインは、あとから自分で直せます</li>
+            <li><strong>料金：初期費用 49,800円 ＋ 月額 1,980円</strong></li>
+          </ul>
+          <div class="links">
+            <a class="go" href="https://webdesign.neural-seeds.com/" target="_blank" rel="noopener" data-track="out_landy">Landyの紹介を見る ↗</a>
+            <a class="go" href="https://register.global-reaches.com/" target="_blank" rel="noopener" data-track="out_landy_register">申し込みページ ↗</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="num" aria-hidden="true">03</div>
+        <div>
+          <div class="svc-top"><h3>Yuimaru Ship</h3><span class="st trial">試験提供中</span></div>
+          <p class="role">持ち帰ってもらう</p>
+          <p class="tag">買った物を、お店から海外の自宅へ</p>
+          <p class="desc">お店に置いたQRコードを、旅行者がスマホで読み取って発送を依頼します。国際スピード郵便（EMS）で、台湾・韓国・香港に送れます。</p>
+          <ul class="pts">
+            <li>お店の負担は0円（現在）</li>
+            <li>送れない品は、選んだ時点で自動で案内</li>
+            <li>送り状（ラベル）の自動作成は準備中です</li>
+          </ul>
+          <div class="links">
+            <a class="go" href="https://yuimaru-ship.box-pals.com/" data-track="out_ship_lp">Yuimaru Shipの紹介を見る</a>
+            <a class="go" href="https://shop.yuimaru-ship.box-pals.com/" target="_blank" rel="noopener" data-track="out_ship_store">お店用ページ ↗</a>
+            <a class="go" href="https://guest.yuimaru-ship.box-pals.com/" target="_blank" rel="noopener" data-track="out_ship_guest">旅行者用の画面 ↗</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="num" aria-hidden="true">04</div>
+        <div>
+          <div class="svc-top"><h3>TradeLink</h3><span class="st soon">準備中</span></div>
+          <p class="role">安全に支払う</p>
+          <p class="tag">Yuimaru Shipの中で動く、カード決済の仕組み</p>
+          <p class="desc">旅行者が送料などをクレジットカードで支払います。決済会社Stripeの「Connect」という機能を使い、支払われたお金は、お店の口座に直接入る形を想定しています。</p>
+          <ul class="pts">
+            <li>旅行者が払う手数料は、1件300円（お店の負担ではありません）</li>
+            <li>単独のサービスではなく、Yuimaru Shipの一部として提供します</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<div class="wave w2" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,26 C220,0 420,58 700,28 S1100,2 1440,34 L1440,60 L0,60 Z"/></svg></div>
+
+<section class="s" id="trial" style="padding-top:40px">
+  <div class="wrap">
+    <p class="kicker">無料トライアル（Yuimaru Ship）</p>
+    <h2>まずは、使ってみてください</h2>
+    <p class="lead">使い心地を知ってもらうために、Yuimaru Shipの利用料を、現在無料にしています。</p>
+
+    <div class="panel">
+      <h3>Yuimaru Shipは、<br>現在お店の負担0円です</h3>
+      <dl class="terms">
+        <div><dt>利用料は無料</dt><dd>旅行者が支払う送料（EMS）などは、お店の負担ではありません。</dd></div>
+        <div><dt>条件を変えるときは、事前にご連絡します</dt><dd>知らないうちに有料になることはありません。</dd></div>
+        <div><dt>感想をお聞かせください</dt><dd>使ってみた感想やご要望は、サービスの改善に役立てます。</dd></div>
+        <div><dt>事例として紹介させてください（任意）</dt><dd>ご同意いただいた場合に限り、お店の名前などを導入事例として紹介することがあります。</dd></div>
+      </dl>
+      <p class="fine">Landyは有料です（初期費用 49,800円 ＋ 月額 1,980円）。</p>
+    </div>
+
+    <ol class="steps">
+      <li><div><b>メールで連絡する</b><span>「無料で試したい」と、お店の名前をお送りください。</span></div></li>
+      <li><div><b>使いたいサービスを選ぶ</b><span>ホームページ、海外発送など、必要なものからで構いません。</span></div></li>
+      <li><div><b>使ってみる</b><span>わからないことは、メールでご相談ください。</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wave w3" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,34 C260,62 520,2 780,32 S1220,58 1440,22 L1440,60 L0,60 Z"/></svg></div>
+
+<section class="s alt" style="padding-top:40px">
+  <div class="wrap">
+    <p class="kicker">よくある質問</p>
+    <h2>気になること</h2>
+    <div class="faq" style="margin-top:28px">
+      <details>
+        <summary>本当に無料ですか？</summary>
+        <div class="ans">Yuimaru Shipは、現在、お店の利用料が0円です。MOPは旅行者が無料で使えます。Landyは有料で、初期費用49,800円、月額1,980円です。条件を変更する場合は、事前にご連絡します。</div>
+      </details>
+      <details>
+        <summary>ITが得意でなくても使えますか？</summary>
+        <div class="ans">スマホから内容を入力して使えるように作っています。不安な点は、メールでご相談ください。</div>
+      </details>
+      <details>
+        <summary>4つ全部を使う必要がありますか？</summary>
+        <div class="ans">いいえ。必要なサービスだけをお試しいただけます。お店の情報は共通の台帳で管理するので、あとから別のサービスを追加するときも、つなげやすい設計です。</div>
+      </details>
+      <details>
+        <summary>どんなお店が対象ですか？</summary>
+        <div class="ans">沖縄の飲食店、お土産店、工芸品店などです。外国人のお客さんが来る、または来てほしいお店を想定しています。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="wave w4" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,24 C200,58 460,0 720,30 S1180,60 1440,20 L1440,60 L0,60 Z"/></svg></div>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="kicker" style="color:#E0F2FE">お問い合わせ</p>
+    <h2>無料で試したい方は、<br>メールでご連絡ください</h2>
+    <p class="lead" style="margin-bottom:28px">お店の名前と、気になるサービスを書いて送ってください。</p>
+    <div class="mail">
+      <a class="mail-addr" id="mail-addr" href="mailto:hello@neural-seeds.com?subject=Neural%20Seed%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" data-track="mailto_contact">hello@neural-seeds.com</a>
+      <button class="copy" id="copy-btn" type="button" data-track="copy_mail">コピー</button>
+    </div>
+    <p class="hint" aria-live="polite" id="copy-hint">メールアプリが開かない場合は、アドレスをコピーして、お使いのメールからお送りください。</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Neural<span>Seed</span></div>
+    <div>沖縄のお店と海外のお客さんをつなぐサービスを、AIを活用して開発・運営しています。</div>
+    <div class="legal">
+      <a href="https://webdesign.neural-seeds.com/#tokushoho" target="_blank" rel="noopener" data-track="legal_tokushoho">特定商取引法に基づく表記（Landy）</a>
+      <a href="https://webdesign.neural-seeds.com/#privacy" target="_blank" rel="noopener" data-track="legal_privacy">プライバシーポリシー</a>
+    </div>
+    <div>&copy; 2026 Neural Seed. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+// Smooth scroll for in-page links (keeps the #hash in the address bar).
+document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: 'smooth' });
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+});
+
+// Copy the address; fall back to selecting it.
+document.getElementById('copy-btn').addEventListener('click', function () {
+  var el = document.getElementById('mail-addr');
+  var btn = this;
+  var done = function () { btn.textContent = 'コピーしました'; setTimeout(function () { btn.textContent = 'コピー'; }, 2000); };
+  var fallback = function () {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(el);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      btn.textContent = '選択しました';
+    } catch (e) {}
+  };
+  try { navigator.clipboard.writeText(el.textContent.trim()).then(done, fallback); } catch (e) { fallback(); }
+});
+
+// Analytics (GA4 + Clarity): production host only, and only once real IDs are set.
+(function () {
+  var cfg = window.NS_ANALYTICS || {};
+  var onProd = location.hostname === cfg.host || location.hostname === 'www.' + cfg.host;
+  if (onProd && /^G-[A-Z0-9]+$/.test(cfg.ga4) && cfg.ga4 !== 'G-XXXXXXXXXX') {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + cfg.ga4;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', cfg.ga4);
+  }
+  if (onProd && cfg.clarity && cfg.clarity !== 'CLARITY_PROJECT_ID') {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', cfg.clarity);
+  }
+  // CTA / outbound / copy clicks -> GA4 event "cta_click" and Clarity event (no-ops when analytics is off).
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-track]');
+    if (!el) return;
+    var id = el.getAttribute('data-track');
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', 'cta_click', { cta_id: id, link_url: el.href || '', transport_type: 'beacon' });
+      if (typeof window.clarity === 'function') window.clarity('event', 'cta_' + id);
+    } catch (err) { /* tracking must never block the click */ }
+  });
+})();
+</script>
+</body>
+</html>
