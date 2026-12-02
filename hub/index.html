@@ -189,7 +189,8 @@ section { padding: 96px 0; position: relative; }
 .hero { background: var(--gradient-hero); padding: 64px 0 96px; }
 .hero-container { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
 .hero-badge { display: inline-flex; padding: 6px 18px; background: var(--color-primary-bg); color: var(--color-primary-dark); font-size: 0.9375rem; font-weight: 700; border-radius: var(--radius-full); margin-bottom: 24px; letter-spacing: 0.03em; }
-.hero h1 { font-size: 3.5rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.04em; margin-bottom: 24px; }
+.hero h1 { font-size: 2.75rem; font-weight: 900; line-height: 1.2; letter-spacing: -0.04em; margin-bottom: 24px; }
+.hero h1 .ph { display: inline-block; }
 .hero-subtitle { font-size: 1.1875rem; color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 36px; max-width: 540px; font-weight: 500; }
 .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
 .hero-note { font-size: 0.875rem; color: var(--color-text-secondary); margin-top: 24px; max-width: 520px; line-height: 1.75; }
@@ -256,7 +257,7 @@ section { padding: 96px 0; position: relative; }
   .nav-desktop, .header-cta { display: none; }
   .mobile-menu-toggle { display: flex; }
   .hero-container { grid-template-columns: 1fr; gap: 40px; }
-  .hero h1 { font-size: 2.5rem; }
+  .hero h1 { font-size: 2.375rem; }
   .steps { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
@@ -266,7 +267,7 @@ section { padding: 96px 0; position: relative; }
   .section-header h2 { font-size: 1.75rem; }
   .section-description { font-size: 1.0625rem; }
   .hero { padding: 40px 0 64px; }
-  .hero h1 { font-size: clamp(1.875rem, 8.4vw, 2.5rem); }
+  .hero h1 { font-size: clamp(1.75rem, 7.6vw, 2.25rem); }
   .hero-subtitle { font-size: 1.0625rem; margin-bottom: 28px; }
   .card { padding: 24px 20px; }
   .faq summary { padding: 18px 20px; font-size: 1rem; }
@@ -325,7 +326,7 @@ section { padding: 96px 0; position: relative; }
   <div class="container hero-container">
     <div>
       <p class="hero-badge">沖縄のお店のためのインバウンド支援</p>
-      <h1>外国人のお客さんに<br>見つけてもらうところから、<br>品物を送るところまで。</h1>
+      <h1><span class="ph">外国人のお客さんに</span><br><span class="ph">見つけてもらう</span><span class="ph">ところから、</span><br><span class="ph">品物を送る</span><span class="ph">ところまで。</span></h1>
       <p class="hero-subtitle">Neural Seedは、沖縄のお店向けのサービスを4つ提供しています。地図で見つけてもらう「MOP」、多言語ホームページの「Landy」、お店から海外へ送る「Yuimaru Ship」、カード決済の「TradeLink」。必要なものから、1つずつ使えます。</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="#trial" data-track="trial_hero">無料で試す（Yuimaru Ship）</a>
